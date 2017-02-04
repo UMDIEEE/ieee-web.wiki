@@ -1,5 +1,5 @@
 # Introduction
-Tags are file labels for the testbank. They can be grouped together into a named group, and can be created by admins to be assigned to files.
+Tags are file labels for the testbank, and serve as the majority (if not all) of the metadata associated with an exam. They can be grouped together into a named group, and can be created by admins to be assigned to files.
 
 This system will allow us to better index the testbank we currently have, and allow searching for exams to be much easier.
 
