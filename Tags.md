@@ -7,6 +7,45 @@ Tags assigned should result in consistent testbank file naming.
 
 # Proposed Tags and Tag Groups
 
+## Proposed Tag Groups + Corresponding Tags
+ * `class`: 7-8 character class name for UMD.
+   * Example: CMSC131
+ * `year`: 4 digit year of the exam.
+   * Example: 2013
+ * `semester`: the semester/season that the exam took place in.
+   * Fixed input set:
+     * Fall
+     * Spring
+     * Summer
+     * Winter
+ * `professor_last_name`: the last name of the professor who taught this particular exam's class
+    * Example: Silio
+ * `professor_file_name`: the first name of the professor who taught this particular exam's class
+    * Example: Charles
+ * `exam_type`: the type of exam
+    * Fixed input set:
+      * Midterm
+      * Final
+      * Quiz
+ * `exam_number`: the exam number
+    * Example: Exam 1
+ * `exam_contains`: what kind of information does the exam contain?
+    * Fixed input set:
+      * Questions
+      * Solutions
+
+# Implementation
+Tag groups can be implemented in two ways (and possibly more):
+
+ * Tag groups are stored separately, but reference tags. Likewise, tags back reference their tag groups, if they have a group that exists.
+   * The current tag groups (and corresponding example tags) are based on this kind of implementation.
+ * Tag groups are simply tags themselves! Each tag has a `child` list of tags - if this list has elements, then the current tag is considered to be a "tag group" of the children tags.
+   * This is essentially a graph structure, which might be pretty interesting (and probably tricky) to implement!
+   * To make things easier, this should probably be a directed acyclic graph (DAG) so that nothing weird happens.
+   * The tag groups above (adapted for the first implementation option) can still work with this implementation.
+   * However, the tag groups above may also be adapted to be more efficient for this graph-based implementation.
+   * Subgroups are also possible in this implementation!
+
 # Example
 
 ## Filename
@@ -22,11 +61,13 @@ ENEE140_2010_Fall_Silio_Midterm1WithSolutions_1.pdf
 * Solutions
 * Questions
 
-## Grouped Tags (formatted as GROUP_NAME:TAGS_SEPARATED_BY_COMMAS):
+## Grouped Tags:
+(formatted as GROUP_NAME:TAGS_SEPARATED_BY_COMMAS)
+
 * class: ENEE140
 * year: 2010
 * semester: Fall
-* professor: Silio
+* professor_last_name: Silio
 * exam type: Midterm
 * exam number: Exam 1
 * exam contains:
