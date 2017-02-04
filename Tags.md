@@ -28,11 +28,52 @@ Tags assigned should result in consistent testbank file naming.
       * Final
       * Quiz
  * `exam_number`: the exam number
-    * Example: Exam 1
+    * Example: 1
  * `exam_contains`: what kind of information does the exam contain?
     * Fixed input set:
       * Questions
       * Solutions
+ * `copy_number`: copy number of an exam. Some people may upload multiple versions of the same exam.
+    * Example: 1
+ * `file_type`: correct file extension (and file type) of the exam
+    * Example:
+      * pdf
+      * doc
+      * jpg
+
+## Proposed Tag Group Filename Rendering
+At present, this is how the file would look like:
+
+    {class}_{year}_{semester}_x_{exam_info}_{copy_number}.{file_type}
+
+`exam_info` implementation
+
+    exam_info = ""
+    if exam_type exists:
+        exam_info += exam_type
+    else:
+        exam_info += "Exam"
+    if exam_number exists:
+        exam_info += exam_number
+    if exam_contains exists and is not empty:
+        if "Question" in exam_contains:
+            if "Solution" in exam_contains:
+                exam_info += "WithSolutions"
+            else:
+                exam_info += "QuestionsOnly"
+        else:
+            if "Solution" in exam_contains:
+                exam_info += "SolutionsOnly"
+            else:
+                # Exams that don't have solutions or questions... whaaaaaat.
+                # This is probably an untagged exam that needs tagging.
+                # User/moderator should be warned about this and be offered to
+                # correct this problem.
+                # 
+                # For now, do nothing.
+                pass
+
+Although it seems like all fields are used, there are cases where some tags are not used at all in the filename, and are merely for classification purposes only. (For instance, whether the document has highlightable text or not!)
 
 # Implementation
 Tag groups can be implemented in two ways (and possibly more):
@@ -57,9 +98,11 @@ ENEE140_2010_Fall_Silio_Midterm1WithSolutions_1.pdf
 * Fall
 * Silio
 * Midterm
-* Exam 1
+* 1 (Exam number group)
 * Solutions
 * Questions
+* 1 (Copy number group)
+* pdf
 
 ## Grouped Tags:
 (formatted as GROUP_NAME:TAGS_SEPARATED_BY_COMMAS)
@@ -68,8 +111,10 @@ ENEE140_2010_Fall_Silio_Midterm1WithSolutions_1.pdf
 * year: 2010
 * semester: Fall
 * professor_last_name: Silio
-* exam type: Midterm
-* exam number: Exam 1
-* exam contains:
+* exam_type: Midterm
+* exam_number: 1
+* exam_contains:
   * solutions
   * questions
+* copy_number: 1
+* file_type: pdf
